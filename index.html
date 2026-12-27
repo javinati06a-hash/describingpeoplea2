@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Describing People A2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --jags-teal: #006778;
+      --jags-teal-light: #008ca3;
+      --jags-teal-dark: #004753;
+      --jags-gold: #D7A22A;
+      --jags-gold-light: #f0c259;
+      --jags-gold-dark: #a67814;
+      --jags-black: #101820;
+
+      /* Light theme tokens */
+      --bg-page: #f3f6f8;
+      --bg-card: #ffffff;
+      --bg-subtle: #eaf1f4;
+      --bg-input: #ffffff;
+      --text-main: #101820;
+      --text-muted: #4b5c68;
+      --border-soft: #cfdbe2;
+      --mc-bg: rgba(0, 103, 120, 0.10);
+      --mc-hover: rgba(0, 103, 120, 0.18);
+      --shared-gold: rgba(215, 162, 42, 0.38);
+      --shadow-card: 0 8px 28px rgba(16, 24, 32, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0c1218;
+      --bg-card: #151f28;
+      --bg-subtle: #1c2935;
+      --bg-input: #101820;
+      --text-main: #f3f6f9;
+      --text-muted: #b0c2cf;
+      --border-soft: #2a3c4c;
+      --mc-bg: rgba(0, 140, 163, 0.22);
+      --mc-hover: rgba(0, 140, 163, 0.34);
+      --shared-gold: rgba(215, 162, 42, 0.42);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Card surface */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .subtle-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+    }
+
+    /* Animated Shiny Jaguars Border */
+    @keyframes shineBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .shiny-wrap {
+      padding: 2.5px;
+      border-radius: 13px;
+      background: linear-gradient(120deg, #006778, #D7A22A, #00a2ba, #f0c259, #006778);
+      background-size: 300% 300%;
+      animation: shineBorder 5s ease infinite;
+    }
+
+    .shiny-input {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: none;
+      border-radius: 10.5px;
+      padding: 11px 14px;
+      font-size: 0.98rem;
+      outline: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .shiny-input:focus {
+      box-shadow: 0 0 0 3px rgba(215, 162, 42, 0.35);
+    }
+    .shiny-input:disabled, .shiny-input[readonly] {
+      opacity: 0.85;
+      cursor: not-allowed;
+    }
+
+    /* Multiple Choice Teal Fill */
+    .mc-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--mc-bg);
+      border: 2px solid rgba(0, 103, 120, 0.35);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-main);
+    }
+    .mc-option:hover { background: var(--mc-hover); border-color: var(--jags-gold); }
+    .mc-option.selected { border-color: var(--jags-teal); box-shadow: 0 0 0 2px rgba(215, 162, 42, 0.45); }
+    .mc-option.correct { background: rgba(16, 185, 129, 0.2) !important; border-color: #10b981 !important; }
+    .mc-option.incorrect { background: rgba(239, 68, 68, 0.18) !important; border-color: #ef4444 !important; }
+    .mc-option.locked { cursor: not-allowed; }
+
+    /* 3D Buttons */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      user-select: none;
+      text-decoration: none;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+    .btn-3d:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-teal {
+      background: linear-gradient(180deg, #008ca3 0%, #006778 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #00414c, 0 8px 16px rgba(0, 103, 120, 0.28);
+    }
+    .btn-teal:active:not(:disabled) { box-shadow: 0 1px 0 #00414c; }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f0c259 0%, #D7A22A 100%);
+      color: #101820;
+      box-shadow: 0 5px 0 #946b10, 0 8px 16px rgba(215, 162, 42, 0.30);
+    }
+    .btn-gold:active:not(:disabled) { box-shadow: 0 1px 0 #946b10; }
+
+    .btn-dark {
+      background: linear-gradient(180deg, #283645 0%, #101820 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #05080b, 0 8px 14px rgba(0, 0, 0, 0.28);
+    }
+    .btn-dark:active:not(:disabled) { box-shadow: 0 1px 0 #05080b; }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #046c4e, 0 8px 14px rgba(16, 185, 129, 0.28);
+    }
+    .btn-emerald:active:not(:disabled) { box-shadow: 0 1px 0 #046c4e; }
+
+    /* Media container */
+    .media-frame {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-frame img, .media-frame video {
+      width: 100%;
+      height: auto;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Section visibility */
+    .section-panel { display: none; animation: fadeIn 0.3s ease; }
+    .section-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sticky progress bar */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #101820 0%, #004753 50%, #101820 100%);
+      border-bottom: 3px solid var(--jags-gold);
+    }
+
+    /* Puzzle grid (7x4 = 28 pieces) */
+    .puzzle-board {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      background: #101820;
+      padding: 6px;
+      border-radius: 14px;
+      border: 3px solid var(--jags-gold);
+      aspect-ratio: 7 / 4;
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .puzzle-tile {
+      width: 100%;
+      height: 100%;
+      background-repeat: no-repeat;
+      border-radius: 4px;
+      cursor: grab;
+      transition: transform 0.15s ease, outline 0.15s ease;
+      position: relative;
+      background-color: #1f2d3a;
+    }
+    .puzzle-tile:hover { transform: scale(0.96); outline: 2px solid var(--jags-gold); z-index: 2; }
+    .puzzle-tile.selected-tile { outline: 3px solid #f0c259; transform: scale(0.93); z-index: 3; }
+
+    /* Syntax word tiles */
+    .word-tile {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      margin: 4px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #008ca3 0%, #006778 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: grab;
+      box-shadow: 0 3px 0 #00414c;
+      user-select: none;
+      transition: transform 0.12s ease;
+    }
+    .word-tile:active { transform: translateY(2px); }
+    .word-tile.in-answer {
+      background: linear-gradient(180deg, #f0c259 0%, #D7A22A 100%);
+      color: #101820;
+      box-shadow: 0 3px 0 #946b10;
+    }
+    .word-zone {
+      min-height: 54px;
+      border-radius: 12px;
+      padding: 8px;
+      background: var(--bg-subtle);
+      border: 2px dashed var(--jags-teal);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Word Search Grid */
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(22px, 1fr));
+      gap: 2px;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      user-select: none;
+      touch-action: none;
+    }
+    .ws-cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: clamp(0.7rem, 2.2vw, 1rem);
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .ws-cell.shared-cell {
+      background: var(--shared-gold);
+      border-color: var(--jags-gold);
+    }
+    .ws-cell.selecting {
+      background: #D7A22A !important;
+      color: #101820 !important;
+      transform: scale(1.08);
+    }
+    .ws-word-item.found {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    /* Inline blank inputs for Activity 7 */
+    .blank-input {
+      display: inline-block;
+      width: 64px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 2px 4px;
+      margin: 0 2px;
+      border-radius: 7px;
+      border: 2px solid var(--jags-gold);
+      background: var(--bg-input);
+      color: var(--text-main);
+      outline: none;
+    }
+    .blank-input:focus { box-shadow: 0 0 0 3px rgba(0, 103, 120, 0.35); }
+    .blank-input.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.15); }
+    .blank-input.incorrect { border-color: #ef4444; background: rgba(239, 68, 68, 0.15); }
+
+    /* Feedback badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .status-correct { background: rgba(16, 185, 129, 0.2); color: #059669; border: 1px solid #10b981; }
+    .status-wrong { background: rgba(239, 68, 68, 0.18); color: #dc2626; border: 1px solid #ef4444; }
+    html[data-theme="dark"] .status-correct { color: #34d399; }
+    html[data-theme="dark"] .status-wrong { color: #f87171; }
+
+    /* Step pill nav */
+    .step-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #dbe7ee;
+      background: rgba(255,255,255,0.08);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .step-pill:hover { background: rgba(215, 162, 42, 0.35); color: #fff; }
+    .step-pill.active { background: var(--jags-gold); color: #101820; border-color: var(--jags-gold); }
+    .step-pill.done { background: #10b981; color: #ffffff; border-color: #10b981; }
+
+    /* Animated bar in results */
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Print Styles */
+    @media print {
+      @page { margin: 12mm; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print, .sticky-header { display: none !important; }
+      #section-results { display: block !important; }
+      .section-panel:not(#section-results) { display: none !important; }
+      .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+      .print-only { display: block !important; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER & PROGRESS BAR -->
+  <header class="sticky-header text-white no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-lg shadow-md"
+               style="background: linear-gradient(135deg, #006778, #D7A22A); color: #101820;">
+            MR
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+              Mr. Rocha’s English Class: <span style="color: #f0c259;">Describing People A2</span>
+            </h1>
+            <p class="text-xs text-teal-100 opacity-90">Jacksonville Jaguars Theme • Interactive CEFR A2 Worksheet</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="themeToggle" class="btn-3d btn-dark text-xs py-2 px-3" title="Toggle Dark/Light Mode">
+            <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+          </button>
+          <button onclick="openResults()" class="btn-3d btn-gold text-xs py-2 px-3">
+            📊 Submit &amp; Results
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3">
+        <div class="flex justify-between text-xs font-semibold mb-1 text-teal-100">
+          <span id="progressLabel">Progress: 0 / 11 Activities Checked</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-600">
+          <div id="progressBar" class="h-full rounded-full transition-all duration-500"
+               style="width: 0%; background: linear-gradient(90deg, #008ca3, #D7A22A, #10b981);"></div>
+        </div>
+      </div>
+
+      <!-- Quick Step Navigation Pills -->
+      <div id="stepPills" class="flex gap-1.5 overflow-x-auto pt-2.5 pb-1"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 pb-20">
+
+    <!-- ==================== 0. INTRODUCTION ==================== -->
+    <section id="section-0" class="section-panel active card p-5 sm:p-8">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2"
+              style="background: rgba(0,103,120,0.14); color: var(--jags-teal); border: 1px solid var(--jags-teal);">
+          Welcome Students • CEFR Level A2
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold" style="color: var(--jags-teal);">
+          Mr. Rocha’s English Class: Describing People A2
+        </h2>
+        <p class="mt-2 text-sm sm:text-base max-w-2xl mx-auto" style="color: var(--text-muted);">
+          Welcome! In this interactive worksheet, you will practice describing people’s physical appearance, clothing, and personality through video, comics, conversations, vocabulary pronunciation, reading, dictation, syntax, and games.
+        </p>
+      </div>
+
+      <!-- Student Name & Date Dropdown Calendar -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label for="studentName" class="block text-sm font-bold mb-1.5">Student Full Name</label>
+          <div class="shiny-wrap">
+            <input id="studentName" type="text" class="shiny-input" placeholder="Type your full name here..." />
+          </div>
+        </div>
+        <div>
+          <label for="studentDate" class="block text-sm font-bold mb-1.5">Select Date</label>
+          <div class="shiny-wrap">
+            <input id="studentDate" type="date" class="shiny-input" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Image1 ONLY in Introduction -->
+      <div class="media-frame mb-6">
+        <img src="Image1.jpg" alt="Introduction Banner - Image1"
+             onerror="handleMediaError(this, 'Image1.jpg — Introduction Image (place in same folder as HTML file)')" />
+      </div>
+
+      <div class="subtle-box p-4 mb-6 text-sm" style="color: var(--text-muted);">
+        <strong style="color: var(--jags-teal);">💡 How this worksheet works:</strong>
+        <ul class="list-disc list-inside mt-1 space-y-1">
+          <li>Click <strong>Check Answers</strong> in each activity to see your score and lock your answers.</li>
+          <li>Use the <strong>Previous</strong> and <strong>Next</strong> buttons to move between activities.</li>
+          <li>You can click <strong>Submit &amp; Results</strong> at any time to view colorful charts and 8 personalized recommendations!</li>
+        </ul>
+      </div>
+
+      <div class="flex justify-center">
+        <button onclick="goToSection(1)" class="btn-3d btn-teal text-base px-8 py-3">
+          Start Worksheet →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 1. ACTIVITY 1: VIDEO DISCUSSION ==================== -->
+    <section id="section-1" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 1 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Video Discussion</h2>
+        </div>
+        <span id="badge-1"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Watch the video carefully. Tell Mr. Rocha about the video. Write <strong>5 complete sentences</strong> describing what you saw and the people in the video.
+      </p>
+
+      <div class="media-frame mb-5 bg-black">
+        <video controls preload="metadata" class="w-full"
+               onerror="handleVideoError(this, 'Video1.mp4 — Place Video1.mp4 in the same folder as this HTML file.')">
+          <source src="Video1.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="subtle-box p-3.5 mb-5 text-sm border-l-4" style="border-left-color: var(--jags-gold);">
+        <strong style="color: var(--jags-gold);">Sample Sentence (A2 CEFR):</strong>
+        <span class="italic"> "The man in the video is tall, has short black hair, and looks very friendly because he is smiling."</span>
+      </div>
+
+      <div id="act1-inputs" class="space-y-3 mb-5"></div>
+      <div id="feedback-1" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(0)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-1" onclick="checkActivity1()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="goToSection(2)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVITY 2: COMIC ==================== -->
+    <section id="section-2" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 2 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Comic Story</h2>
+        </div>
+        <span id="badge-2"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Read the story from <strong>Image2</strong> carefully and write <strong>8 sentences</strong> describing what happens and what the characters look like.
+      </p>
+      <div class="media-frame mb-5" style="padding: 0; max-height: none;">
+        <img src="Image2.jpg" alt="Comic Story - Image2"
+             style="width: 100%; height: auto; max-height: none; display: block;"
+             onerror="handleMediaError(this, 'Image2.jpg — Comic Story (place in same folder as HTML file)')" />
+      </div>
+
+      <div class="subtle-box p-3.5 mb-5 text-sm border-l-4" style="border-left-color: var(--jags-gold);">
+        <strong style="color: var(--jags-gold);">Simple Sample Sentence:</strong>
+        <span class="italic"> "The girl in the comic is happy because she is talking to her best friend."</span>
+      </div>
+
+      <div id="act2-inputs" class="space-y-3 mb-5"></div>
+      <div id="feedback-2" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(1)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-2" onclick="checkActivity2()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="goToSection(3)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ACTIVITY 3: CONVERSATION ==================== -->
+    <section id="section-3" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 3 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Conversation: My Family</h2>
+        </div>
+        <span id="badge-3"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Two 15-year-old boys are talking about Student B’s family. Read Student A’s lines and choose the best matching reply for Student B from each dropdown. Responses you already chose will be crossed out in the other dropdowns!
+      </p>
+
+      <div class="media-frame mb-6">
+        <img src="Image3.jpg" alt="Conversation - Image3"
+             onerror="handleMediaError(this, 'Image3.jpg — Conversation Illustration (place in same folder)')" />
+      </div>
+
+      <div id="act3-container" class="space-y-5 mb-5"></div>
+      <div id="feedback-3" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(2)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-3" onclick="checkActivity3()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="goToSection(4)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ACTIVITY 4: VOCABULARY ==================== -->
+    <section id="section-4" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 4 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Vocabulary Pronunciation Practice</h2>
+        </div>
+        <span id="badge-4"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Click <strong>Listen</strong> next to each adjective to hear a complex sentence read aloud. Listen carefully, repeat the sentence aloud, and check off each word after practicing it!
+      </p>
+      <div class="media-frame mb-6" style="padding: 0; max-height: none;">
+        <img src="Image4.jpg" alt="Vocabulary - Image4"
+             style="width: 100%; height: auto; max-height: none; display: block;"
+             onerror="handleMediaError(this, 'Image4.jpg — Vocabulary Visual (place in same folder)')" />
+      </div>
+
+      <div id="act4-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5"></div>
+      <div id="feedback-4" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(3)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-4" onclick="checkActivity4()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="goToSection(5)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ACTIVITY 5: BRAIN BREAK PUZZLE ==================== -->
+    <section id="section-5" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 5 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Brain Break: 28-Piece Puzzle</h2>
+        </div>
+        <span id="badge-5"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Drag and drop (or tap two pieces to swap on mobile/tablet) the 28 shuffled squares to rebuild <strong>Image5</strong>!
+      </p>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 subtle-box p-3">
+        <div class="flex items-center gap-3">
+          <span class="font-bold text-sm">⏱ Timer: <span id="puzzleTimer" class="font-mono text-base" style="color: var(--jags-teal);">00:00</span></span>
+          <span id="puzzleStatus" class="text-xs font-semibold" style="color: var(--text-muted);">Rearrange the pieces</span>
+        </div>
+        <button onclick="initPuzzle()" class="btn-3d btn-gold text-xs py-2 px-4">🔄 Do Again</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-start mb-5">
+        <div class="lg:col-span-3">
+          <div id="puzzleBoard" class="puzzle-board"></div>
+        </div>
+        <div class="subtle-box p-3 text-center">
+          <p class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--jags-gold);">Target Image</p>
+          <img id="puzzleTargetImg" src="Image5.jpg" alt="Target Puzzle Image5" class="w-full rounded-lg border"
+               style="border-color: var(--border-soft); object-fit: contain;"
+               onerror="handlePuzzleImageError(this)" />
+          <p class="text-xs mt-2" style="color: var(--text-muted);">Tip: On a phone, tap one tile then tap another to swap them.</p>
+        </div>
+      </div>
+
+      <div id="feedback-5" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(4)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-5" onclick="checkActivity5()" class="btn-3d btn-emerald">✔ Check Puzzle</button>
+        <button onclick="goToSection(6)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ACTIVITY 6: READING COMPREHENSION ==================== -->
+    <section id="section-6" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 6 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Reading Comprehension: My English Family</h2>
+        </div>
+        <span id="badge-6"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Listen to <strong>Audio9</strong> and read the text carefully. Then choose the correct answer (A, B, C, or D) for each question.
+      </p>
+
+      <div class="media-frame mb-4">
+        <img src="Image6.jpg" alt="My English Family - Image6"
+             onerror="handleMediaError(this, 'Image6.jpg — My English Family (place in same folder)')" />
+      </div>
+
+      <div class="subtle-box p-3 mb-5 flex flex-wrap items-center gap-3">
+        <span class="font-bold text-sm">🎧 Audio9:</span>
+        <audio controls preload="metadata" class="flex-1 min-w-[200px]">
+          <source src="Audio9.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <!-- Exact Reading Text -->
+      <article class="subtle-box p-5 mb-6 space-y-3 text-sm sm:text-base leading-relaxed">
+        <h3 class="text-xl font-extrabold text-center mb-2" style="color: var(--jags-teal);">My English Family</h3>
+        <p>My name is Diego, and I am sixteen years old. I live in Guadalajara, Mexico. Last summer, I participated in a student exchange program in England. I stayed with an English family for four weeks. It was an amazing experience!</p>
+        <p>My host family lived in a beautiful house in Oxford. There were four people in the family: Mr. and Mrs. Wilson and their two children, Jack and Emily.</p>
+        <p>Mr. Wilson was a doctor. He was tall, friendly, and very funny. He enjoyed watching football on television. Mrs. Wilson was a teacher. She had brown hair and green eyes. She loved cooking and gardening. She always prepared delicious meals for us.</p>
+        <p>Jack was seventeen years old. He was very friendly and loved playing video games. We played football together every afternoon. Emily was twelve years old. She was quiet but very intelligent. She enjoyed reading books and listening to music.</p>
+        <p>Every morning, we ate breakfast together. The family usually had eggs, toast, and tea. In Mexico, I normally eat chilaquiles for breakfast, so this was different!</p>
+        <p>During the week, I attended an English language school. I met students from France, Germany, and Italy. After school, Jack showed me interesting places around Oxford.</p>
+        <p>On weekends, the Wilson family took me on trips. We visited London, where I saw Big Ben and Buckingham Palace. We also visited museums and beautiful parks.</p>
+        <p>At first, I felt nervous because my English was not perfect. However, my host family was patient and helpful. They encouraged me to speak English every day.</p>
+        <p>When I returned to Mexico, I felt happy but also sad. I missed my English family. We still communicate through messages and video calls. I hope they can visit Guadalajara next summer. I want to show them my city and introduce them to my Mexican family.</p>
+      </article>
+
+      <div id="act6-questions" class="space-y-5 mb-5"></div>
+      <div id="feedback-6" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(5)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-6" onclick="checkActivity6()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="goToSection(7)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ACTIVITY 7: WORD COMPLETION ==================== -->
+    <section id="section-7" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 7 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Word Completion</h2>
+        </div>
+        <span id="badge-7"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Read each complex sentence describing a person. Type the <strong>3 missing letters</strong> in each blank box to complete the three words.
+      </p>
+
+      <div id="act7-sentences" class="space-y-4 mb-5"></div>
+      <div id="feedback-7" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(6)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-7" onclick="checkActivity7()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="goToSection(8)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 8. ACTIVITY 8: DESCRIBING PEOPLE ==================== -->
+    <section id="section-8" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 8 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Describing People: Football Player &amp; Jockey</h2>
+        </div>
+        <span id="badge-8"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Look closely at <strong>Image7</strong>. Write <strong>8 sentences</strong> describing the physical appearance and personality of the football player and the jockey.
+      </p>
+
+      <div class="media-frame mb-5">
+        <img src="Image7.jpg" alt="Football Player and Jockey - Image7"
+             onerror="handleMediaError(this, 'Image7.jpg — Football Player & Jockey (place in same folder)')" />
+      </div>
+
+      <div id="act8-inputs" class="space-y-3 mb-5"></div>
+      <div id="feedback-8" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(7)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-8" onclick="checkActivity8()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="goToSection(9)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 9. ACTIVITY 9: DICTATION ==================== -->
+    <section id="section-9" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 9 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Dictation</h2>
+        </div>
+        <span id="badge-9"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Listen carefully to each audio clip (<strong>Audio1</strong> to <strong>Audio8</strong>) and write the complete sentence you hear. Use the word bank below Image8 for help!
+      </p>
+
+      <div class="media-frame mb-4">
+        <img src="Image8.jpg" alt="Dictation - Image8"
+             onerror="handleMediaError(this, 'Image8.jpg — Dictation Visual (place in same folder)')" />
+      </div>
+
+      <!-- Word Bank -->
+      <div class="subtle-box p-4 mb-6 text-center">
+        <p class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--jags-gold);">Word Bank</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">funny</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">sharing</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">enjoy</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">generous</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">outgoing</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">jokes</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">hardworking</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">strangers</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">brave</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">shy</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">friendly</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--mc-bg); border: 1px solid var(--jags-teal);">kind</span>
+        </div>
+      </div>
+
+      <div id="act9-items" class="space-y-4 mb-5"></div>
+      <div id="feedback-9" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(8)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-9" onclick="checkActivity9()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="goToSection(10)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 10. ACTIVITY 10: SYNTAX ==================== -->
+    <section id="section-10" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 10 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Syntax: Sentence Builder</h2>
+        </div>
+        <span id="badge-10"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Click the <strong>Listen</strong> button to hear each sentence aloud. Drag and drop (or simply tap!) the shuffled words to put them in the correct order inside the dashed box.
+      </p>
+
+      <div id="act10-container" class="space-y-5 mb-5"></div>
+      <div id="feedback-10" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(9)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-10" onclick="checkActivity10()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="goToSection(11)" class="btn-3d btn-teal">Next →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 11. ACTIVITY 11: WORD SEARCH ==================== -->
+    <section id="section-11" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Activity 11 of 11</span>
+          <h2 class="text-2xl font-extrabold" style="color: var(--jags-teal);">Word Search</h2>
+        </div>
+        <span id="badge-11"></span>
+      </div>
+
+      <p class="mb-4 text-sm sm:text-base" style="color: var(--text-muted);">
+        Find all 12 hidden words! Words can go horizontal, vertical, diagonal, forwards, or backwards.
+        <strong>Shared/overlapping letters are highlighted in light gold.</strong> Click and drag (or tap the first letter then the last letter) to select a word!
+      </p>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 subtle-box p-3">
+        <span class="font-bold text-sm">⏱ Timer: <span id="wsTimer" class="font-mono text-base" style="color: var(--jags-teal);">00:00</span></span>
+        <span id="wsFoundCount" class="text-xs font-bold" style="color: var(--jags-gold);">Found: 0 / 12</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start mb-5">
+        <div class="lg:col-span-2 overflow-x-auto pb-2">
+          <div id="wsGrid" class="ws-grid"></div>
+        </div>
+        <div class="subtle-box p-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider mb-3" style="color: var(--jags-teal);">Words to Find</h3>
+          <div id="wsWordList" class="grid grid-cols-2 gap-2 text-sm font-semibold"></div>
+          <div class="mt-4 pt-3 border-t text-xs" style="border-color: var(--border-soft); color: var(--text-muted);">
+            <span class="inline-block w-3.5 h-3.5 rounded align-middle mr-1" style="background: var(--shared-gold); border: 1px solid var(--jags-gold);"></span>
+            Light gold squares are shared letters used by more than one word!
+          </div>
+        </div>
+      </div>
+
+      <div id="feedback-11" class="mb-5 text-sm font-semibold"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-soft);">
+        <button onclick="goToSection(10)" class="btn-3d btn-dark">← Previous</button>
+        <button id="check-btn-11" onclick="checkActivity11()" class="btn-3d btn-emerald">✔ Check Answers</button>
+        <button onclick="openResults()" class="btn-3d btn-gold">📊 Submit All &amp; View Results</button>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS DASHBOARD ==================== -->
+    <section id="section-results" class="section-panel card p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b" style="border-color: var(--border-soft);">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--jags-gold);">Official Report</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold" style="color: var(--jags-teal);">
+            Mr. Rocha’s English Class — Results Dashboard
+          </h2>
+          <p class="text-sm mt-1" style="color: var(--text-muted);">
+            Student: <strong id="resStudentName">—</strong> &nbsp;|&nbsp; Date: <strong id="resStudentDate">—</strong>
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button onclick="window.print()" class="btn-3d btn-teal">🖨 Print Results</button>
+          <button onclick="goToSection(1)" class="btn-3d btn-dark">← Back to Activities</button>
+        </div>
+      </div>
+
+      <!-- Overall Score Banner -->
+      <div class="rounded-2xl p-6 mb-6 text-white flex flex-col md:flex-row items-center justify-between gap-6"
+           style="background: linear-gradient(135deg, #101820 0%, #006778 65%, #a67814 100%);">
+        <div class="text-center md:text-left">
+          <p class="text-xs uppercase tracking-widest text-teal-200 font-bold">Overall Performance</p>
+          <h3 id="overallGradeText" class="text-3xl sm:text-4xl font-extrabold mt-1">0% — Keep Practicing!</h3>
+          <p id="overallFeedback" class="text-sm text-teal-100 mt-2 max-w-xl"></p>
+        </div>
+        <div class="flex-shrink-0">
+          <canvas id="donutCanvas" width="170" height="170"></canvas>
+        </div>
+      </div>
+
+      <!-- Colorful Bar Chart -->
+      <div class="subtle-box p-5 mb-6">
+        <h3 class="text-lg font-extrabold mb-4" style="color: var(--jags-teal);">📊 Activity-by-Activity Score Breakdown</h3>
+        <div id="resultsBarChart" class="space-y-3"></div>
+      </div>
+
+      <!-- Summary Table -->
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr style="background: #006778; color: #ffffff;">
+              <th class="p-3 rounded-tl-xl">Activity</th>
+              <th class="p-3">Status</th>
+              <th class="p-3">Score</th>
+              <th class="p-3 rounded-tr-xl">Percentage</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- 8 Personalized Recommendations -->
+      <div class="subtle-box p-5 border-l-4" style="border-left-color: var(--jags-gold);">
+        <h3 class="text-lg font-extrabold mb-3" style="color: var(--jags-gold);">🌟 8 Personalized Recommendations for You</h3>
+        <ol id="recommendationsList" class="space-y-2.5 text-sm sm:text-base list-decimal list-inside"></ol>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       STATE & METADATA
+    ===================================================================== */
+    const TOTAL_ACTIVITIES = 11;
+    const activityNames = [
+      "Intro",
+      "1. Video",
+      "2. Comic",
+      "3. Dialogue",
+      "4. Vocab",
+      "5. Puzzle",
+      "6. Reading",
+      "7. Words",
+      "8. Describe",
+      "9. Dictation",
+      "10. Syntax",
+      "11. Word Search"
+    ];
+
+    const state = {
+      currentSection: 0,
+      scores: {},       // { 1: { earned, total, checked, label } }
+      locked: {}        // { 1: true/false }
+    };
+
+    for (let i = 1; i <= TOTAL_ACTIVITIES; i++) {
+      state.scores[i] = { earned: 0, total: 100, checked: false, label: activityNames[i] };
+      state.locked[i] = false;
+    }
+
+    /* =====================================================================
+       THEME TOGGLE
+    ===================================================================== */
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isDark ? 'Dark' : 'Light';
+      if (state.currentSection === 'results') drawDonutChart();
+    });
+
+    /* =====================================================================
+       MEDIA FALLBACKS
+    ===================================================================== */
+    function handleMediaError(img, label) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#006778"/>
+              <stop offset="100%" stop-color="#101820"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="320" rx="18" fill="url(#g)"/>
+          <rect x="16" y="16" width="768" height="288" rx="14" fill="none" stroke="#D7A22A" stroke-width="4" stroke-dasharray="10 8"/>
+          <text x="400" y="148" fill="#f0c259" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle">Local Media Placeholder</text>
+          <text x="400" y="188" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="18" text-anchor="middle">${label}</text>
+        </svg>`;
+      img.onerror = null;
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function handleVideoError(video, label) {
+      const wrap = video.parentElement;
+      wrap.innerHTML = `<div class="p-8 text-center text-white" style="background:linear-gradient(135deg,#006778,#101820);width:100%;">
+        <div class="text-4xl mb-2">🎬</div>
+        <p class="font-bold text-lg" style="color:#f0c259;">Video Placeholder</p>
+        <p class="text-sm opacity-90 mt-1">${label}</p>
+      </div>`;
+    }
+
+    /* =====================================================================
+       NAVIGATION & PROGRESS BAR
+    ===================================================================== */
+    function renderStepPills() {
+      const container = document.getElementById('stepPills');
+      container.innerHTML = '';
+      activityNames.forEach((name, idx) => {
+        const pill = document.createElement('button');
+        pill.className = 'step-pill';
+        if (state.currentSection === idx) pill.classList.add('active');
+        else if (idx > 0 && state.scores[idx].checked) pill.classList.add('done');
+        pill.textContent = name;
+        pill.onclick = () => goToSection(idx);
+        container.appendChild(pill);
+      });
+    }
+
+    function goToSection(index) {
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      if (index === 'results') {
+        document.getElementById('section-results').classList.add('active');
+        state.currentSection = 'results';
+      } else {
+        document.getElementById('section-' + index).classList.add('active');
+        state.currentSection = index;
+      }
+      renderStepPills();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+      let checkedCount = 0;
+      for (let i = 1; i <= TOTAL_ACTIVITIES; i++) {
+        if (state.scores[i].checked) checkedCount++;
+      }
+      const pct = Math.round((checkedCount / TOTAL_ACTIVITIES) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = `Progress: ${checkedCount} / ${TOTAL_ACTIVITIES} Activities Checked`;
+      document.getElementById('progressPercent').textContent = pct + '%';
+      renderStepPills();
+    }
+
+    function setBadge(actNum, text, isCorrect) {
+      const el = document.getElementById(`badge-${actNum}`);
+      if (!el) return;
+      el.className = `status-badge ${isCorrect ? 'status-correct' : 'status-wrong'}`;
+      el.textContent = text;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('Speech synthesis is not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* =====================================================================
+       ACTIVITY 1: VIDEO DISCUSSION (5 sentences)
+    ===================================================================== */
+    function buildActivity1() {
+      const container = document.getElementById('act1-inputs');
+      for (let i = 1; i <= 5; i++) {
+        container.innerHTML += `
+          <div>
+            <label class="text-xs font-bold mb-1 block" style="color:var(--jags-teal);">Sentence ${i}</label>
+            <div class="shiny-wrap">
+              <input id="act1-s${i}" type="text" class="shiny-input" placeholder="Write sentence ${i} about the video..." />
+            </div>
+          </div>`;
+      }
+    }
+    function checkActivity1() {
+      if (state.locked[1]) return;
+      let valid = 0;
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById(`act1-s${i}`);
+        if (el.value.trim().split(/\s+/).length >= 3) valid++;
+        el.disabled = true;
+      }
+      state.locked[1] = true;
+      state.scores[1] = { earned: valid, total: 5, checked: true, label: 'Video Discussion' };
+      document.getElementById('check-btn-1').disabled = true;
+      setBadge(1, `${valid} / 5 Sentences`, valid >= 4);
+      document.getElementById('feedback-1').innerHTML = valid === 5
+        ? `<span style="color:#10b981;">Great job! You wrote all 5 sentences about the video. Inputs are now locked.</span>`
+        : `<span style="color:#d97706;">You completed ${valid} out of 5 sentences. Remember to write full sentences! Inputs are now locked.</span>`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 2: COMIC (8 sentences)
+    ===================================================================== */
+    function buildActivity2() {
+      const container = document.getElementById('act2-inputs');
+      for (let i = 1; i <= 8; i++) {
+        container.innerHTML += `
+          <div>
+            <label class="text-xs font-bold mb-1 block" style="color:var(--jags-teal);">Sentence ${i}</label>
+            <div class="shiny-wrap">
+              <input id="act2-s${i}" type="text" class="shiny-input" placeholder="Write sentence ${i} about the comic..." />
+            </div>
+          </div>`;
+      }
+    }
+    function checkActivity2() {
+      if (state.locked[2]) return;
+      let valid = 0;
+      for (let i = 1; i <= 8; i++) {
+        const el = document.getElementById(`act2-s${i}`);
+        if (el.value.trim().split(/\s+/).length >= 3) valid++;
+        el.disabled = true;
+      }
+      state.locked[2] = true;
+      state.scores[2] = { earned: valid, total: 8, checked: true, label: 'Comic Story' };
+      document.getElementById('check-btn-2').disabled = true;
+      setBadge(2, `${valid} / 8 Sentences`, valid >= 6);
+      document.getElementById('feedback-2').innerHTML = valid === 8
+        ? `<span style="color:#10b981;">Awesome! You wrote all 8 sentences describing the comic.</span>`
+        : `<span style="color:#d97706;">You completed ${valid} out of 8 sentences. Inputs are now locked.</span>`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 3: CONVERSATION (18 lines: 9 A + 9 B dropdowns)
+    ===================================================================== */
+    const convPairs = [
+      {
+        a: "Hey Leo! Did you bring a photo of your family today?",
+        b: "Yes, I have a photo of them on my phone right here."
+      },
+      {
+        a: "Cool! Who is the tall man standing on the left?",
+        b: "That is my dad, and he is very strong and hardworking."
+      },
+      {
+        a: "What does your dad look like? Does he have a beard?",
+        b: "He has short black hair, brown eyes, and a neat beard."
+      },
+      {
+        a: "Nice! And is the woman next to him your mom?",
+        b: "Yes, she is my mom, and she always wears a warm smile."
+      },
+      {
+        a: "What is your mom’s personality like?",
+        b: "She is super patient, kind, and loves cooking for us."
+      },
+      {
+        a: "Who is the girl with the long wavy hair and freckles?",
+        b: "That is my younger sister, Sofia, who is only twelve."
+      },
+      {
+        a: "Is your sister shy or outgoing at school?",
+        b: "She is a bit shy with strangers, but very funny at home."
+      },
+      {
+        a: "What about the boy wearing glasses and a blue jacket?",
+        b: "That is my older brother, Marco, and he plays basketball."
+      },
+      {
+        a: "Thanks for showing me! Your family looks really friendly.",
+        b: "Thanks, Daniel! You should come visit us this weekend."
+      }
+    ];
+
+    const shuffledBIndices = [4, 7, 1, 8, 2, 0, 6, 3, 5]; // deterministic mixed order
+
+    function buildActivity3() {
+      const container = document.getElementById('act3-container');
+      container.innerHTML = '';
+      convPairs.forEach((pair, idx) => {
+        let optionsHtml = `<option value="">-- Choose Student B's reply --</option>`;
+        shuffledBIndices.forEach(origIdx => {
+          optionsHtml += `<option value="${origIdx}">${convPairs[origIdx].b}</option>`;
+        });
+
+        container.innerHTML += `
+          <div class="subtle-box p-4 space-y-2.5">
+            <p class="text-sm sm:text-base font-semibold">
+              <span class="px-2 py-0.5 rounded text-xs font-bold mr-2" style="background:#006778;color:#fff;">Student A</span>
+              ${pair.a}
+            </p>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-bold w-fit" style="background:#D7A22A;color:#101820;">Student B</span>
+              <div class="shiny-wrap flex-1">
+                <select id="conv-sel-${idx}" class="shiny-input w-full text-sm sm:text-base" onchange="updateConvCrossouts()">
+                  ${optionsHtml}
+                </select>
+              </div>
+            </div>
+            <div id="conv-fb-${idx}" class="text-xs font-semibold"></div>
+          </div>`;
+      });
+    }
+
+    function updateConvCrossouts() {
+      const chosen = new Set();
+      for (let i = 0; i < convPairs.length; i++) {
+        const val = document.getElementById(`conv-sel-${i}`).value;
+        if (val !== '') chosen.add(val);
+      }
+      for (let i = 0; i < convPairs.length; i++) {
+        const sel = document.getElementById(`conv-sel-${i}`);
+        const currentVal = sel.value;
+        Array.from(sel.options).forEach(opt => {
+          if (!opt.value) return;
+          const baseText = convPairs[parseInt(opt.value)].b;
+          if (chosen.has(opt.value) && opt.value !== currentVal) {
+            opt.textContent = `̶[Used] ${baseText}`;
+            opt.style.textDecoration = 'line-through';
+            opt.style.color = '#888';
+          } else {
+            opt.textContent = baseText;
+            opt.style.textDecoration = 'none';
+            opt.style.color = '';
+          }
+        });
+      }
+    }
+
+    function checkActivity3() {
+      if (state.locked[3]) return;
+      let correct = 0;
+      convPairs.forEach((pair, idx) => {
+        const sel = document.getElementById(`conv-sel-${idx}`);
+        const fb = document.getElementById(`conv-fb-${idx}`);
+        if (sel.value !== '' && parseInt(sel.value) === idx) {
+          correct++;
+          fb.innerHTML = `<span style="color:#10b981;">✔ Correct match!</span>`;
+        } else {
+          fb.innerHTML = `<span style="color:#ef4444;">✘ Correct reply: "${pair.b}"</span>`;
+        }
+        sel.disabled = true;
+      });
+      state.locked[3] = true;
+      state.scores[3] = { earned: correct, total: convPairs.length, checked: true, label: 'Conversation' };
+      document.getElementById('check-btn-3').disabled = true;
+      setBadge(3, `${correct} / ${convPairs.length}`, correct >= 7);
+      document.getElementById('feedback-3').innerHTML = `You matched <strong>${correct} out of ${convPairs.length}</strong> lines correctly. Activity locked.`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 4: VOCABULARY (25 words, hidden spoken complex sentences)
+    ===================================================================== */
+    const vocabList = [
+      { word: "Mature", sent: "She is very mature for her age." },
+      { word: "Well-built", sent: "My older brother is tall and well-built." },
+      { word: "Freckled", sent: "He has a cute, freckled nose." },
+      { word: "Well-groomed", sent: "Mr. Rocha always looks neat and well-groomed." },
+      { word: "Wavy", sent: "She has long, wavy brown hair." },
+      { word: "Wrinkled", sent: "My grandfather has a kind, wrinkled face." },
+      { word: "Exhausted", sent: "The runner felt exhausted after the race." },
+      { word: "Tanned", sent: "His skin is tanned from the summer sun." },
+      { word: "Elegant", sent: "Mrs. Wilson looked elegant in her blue dress." },
+      { word: "Bearded", sent: "The friendly doctor is tall and bearded." },
+      { word: "Thoughtful", sent: "Emily is a very thoughtful best friend." },
+      { word: "Easy-going", sent: "My dad is calm and easy-going." },
+      { word: "Confident", sent: "She spoke English with a confident voice." },
+      { word: "Imaginative", sent: "The imaginative boy wrote a fun story." },
+      { word: "Reliable", sent: "Jack is a reliable teammate every day." },
+      { word: "Shy", sent: "Diego felt shy around new people." },
+      { word: "Generous", sent: "My aunt is generous with her neighbors." },
+      { word: "Ambitious", sent: "She is ambitious and studies every night." },
+      { word: "Impatient", sent: "My little brother gets impatient in lines." },
+      { word: "Adventurous", sent: "They are adventurous and love climbing mountains." },
+      { word: "Brave", sent: "It was brave to travel to England." },
+      { word: "Sensitive", sent: "He is sensitive to his friends’ feelings." },
+      { word: "Independent", sent: "Living abroad made Sofia more independent." },
+      { word: "Calm", sent: "The teacher stayed calm during the storm." },
+      { word: "Curious", sent: "The curious student asked many good questions." }
+    ];
+
+    function buildActivity4() {
+      const grid = document.getElementById('act4-grid');
+      grid.innerHTML = '';
+      vocabList.forEach((item, idx) => {
+        grid.innerHTML += `
+          <div class="subtle-box p-3 flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-sm">
+              <input type="checkbox" id="vocab-chk-${idx}" class="w-4 h-4 accent-[#006778]" />
+              <span>${item.word}</span>
+            </label>
+            <button type="button" onclick="speakText('${item.sent.replace(/'/g, "\\'")}')"
+                    class="btn-3d btn-gold text-xs py-1.5 px-3">
+              🔊 Listen
+            </button>
+          </div>`;
+      });
+    }
+
+    function checkActivity4() {
+      if (state.locked[4]) return;
+      let checked = 0;
+      vocabList.forEach((_, idx) => {
+        const chk = document.getElementById(`vocab-chk-${idx}`);
+        if (chk.checked) checked++;
+        chk.disabled = true;
+      });
+      state.locked[4] = true;
+      state.scores[4] = { earned: checked, total: vocabList.length, checked: true, label: 'Vocabulary' };
+      document.getElementById('check-btn-4').disabled = true;
+      setBadge(4, `${checked} / ${vocabList.length} Practiced`, checked >= 18);
+      document.getElementById('feedback-4').innerHTML = `You practiced <strong>${checked} out of ${vocabList.length}</strong> vocabulary sentences aloud!`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 5: BRAIN BREAK (28-piece puzzle, 7 cols x 4 rows)
+    ===================================================================== */
+    let puzzleOrder = [];
+    let puzzleSelected = null;
+    let puzzleTimerInterval = null;
+    let puzzleSeconds = 0;
+    let puzzleImgSrc = 'Image5.jpg';
+
+    function generateFallbackPuzzleDataUrl() {
+      const c = document.createElement('canvas');
+      c.width = 700; c.height = 400;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 700, 400);
+      g.addColorStop(0, '#006778'); g.addColorStop(0.5, '#101820'); g.addColorStop(1, '#D7A22A');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 700, 400);
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath(); ctx.arc(100 + i * 110, 200 + Math.sin(i)*60, 75, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.fillStyle = '#f0c259'; ctx.font = 'bold 42px Inter, Arial, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('JAGUARS PUZZLE', 350, 185);
+      ctx.fillStyle = '#ffffff'; ctx.font = '600 22px Inter, Arial, sans-serif';
+      ctx.fillText('Mr. Rocha’s English Class • A2', 350, 230);
+      return c.toDataURL('image/png');
+    }
+
+    function handlePuzzleImageError(img) {
+      puzzleImgSrc = generateFallbackPuzzleDataUrl();
+      img.onerror = null;
+      img.src = puzzleImgSrc;
+      renderPuzzle();
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function initPuzzle() {
+      if (state.locked[5]) return;
+      puzzleOrder = Array.from({ length: 28 }, (_, i) => i);
+      for (let i = puzzleOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [puzzleOrder[i], puzzleOrder[j]] = [puzzleOrder[j], puzzleOrder[i]];
+      }
+      puzzleSelected = null;
+      puzzleSeconds = 0;
+      document.getElementById('puzzleTimer').textContent = '00:00';
+      clearInterval(puzzleTimerInterval);
+      puzzleTimerInterval = setInterval(() => {
+        puzzleSeconds++;
+        document.getElementById('puzzleTimer').textContent = formatTime(puzzleSeconds);
+      }, 1000);
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      const board = document.getElementById('puzzleBoard');
+      board.innerHTML = '';
+      const cols = 7, rows = 4;
+      puzzleOrder.forEach((pieceIdx, posIdx) => {
+        const tile = document.createElement('div');
+        tile.className = 'puzzle-tile';
+        if (puzzleSelected === posIdx) tile.classList.add('selected-tile');
+        const col = pieceIdx % cols;
+        const row = Math.floor(pieceIdx / cols);
+        tile.style.backgroundImage = `url("${puzzleImgSrc}")`;
+        tile.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+        tile.style.backgroundPosition = `${(col / (cols - 1)) * 100}% ${(row / (rows - 1)) * 100}%`;
+        tile.draggable = !state.locked[5];
+
+        tile.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', posIdx));
+        tile.addEventListener('dragover', e => e.preventDefault());
+        tile.addEventListener('drop', e => {
+          e.preventDefault();
+          const fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
+          swapPuzzleTiles(fromIdx, posIdx);
+        });
+        tile.addEventListener('click', () => {
+          if (state.locked[5]) return;
+          if (puzzleSelected === null) { puzzleSelected = posIdx; renderPuzzle(); }
+          else if (puzzleSelected === posIdx) { puzzleSelected = null; renderPuzzle(); }
+          else { swapPuzzleTiles(puzzleSelected, posIdx); puzzleSelected = null; }
+        });
+        board.appendChild(tile);
+      });
+    }
+
+    function swapPuzzleTiles(a, b) {
+      if (state.locked[5] || isNaN(a) || isNaN(b)) return;
+      [puzzleOrder[a], puzzleOrder[b]] = [puzzleOrder[b], puzzleOrder[a]];
+      renderPuzzle();
+      const solved = puzzleOrder.every((v, i) => v === i);
+      document.getElementById('puzzleStatus').textContent = solved ? '🎉 Completed!' : 'Keep going!';
+    }
+
+    function checkActivity5() {
+      if (state.locked[5]) return;
+      clearInterval(puzzleTimerInterval);
+      const correctPieces = puzzleOrder.filter((v, i) => v === i).length;
+      state.locked[5] = true;
+      state.scores[5] = { earned: correctPieces, total: 28, checked: true, label: 'Brain Break Puzzle' };
+      document.getElementById('check-btn-5').disabled = true;
+      setBadge(5, `${correctPieces} / 28 Pieces`, correctPieces === 28);
+      document.getElementById('feedback-5').innerHTML = correctPieces === 28
+        ? `<span style="color:#10b981;">🎉 Incredible! You solved the 28-piece puzzle in ${formatTime(puzzleSeconds)}!</span>`
+        : `<span style="color:#d97706;">You placed <strong>${correctPieces} out of 28</strong> pieces in their exact spots.</span>`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 6: READING COMPREHENSION
+    ===================================================================== */
+    const readingQuestions = [
+      {
+        q: "1. Where did Diego stay during his exchange program?",
+        opts: { A: "In a hotel in London", B: "With his grandparents", C: "With a family in Oxford", D: "In a student apartment" },
+        ans: "C", skill: "Identifying details"
+      },
+      {
+        q: "2. What was Mrs. Wilson's occupation?",
+        opts: { A: "She was a teacher.", B: "She was a doctor.", C: "She was a nurse.", D: "She was a chef." },
+        ans: "A", skill: "Finding specific information"
+      },
+      {
+        q: "3. What did Diego and Jack usually do together?",
+        opts: { A: "They studied mathematics.", B: "They went swimming.", C: "They played basketball.", D: "They played football." },
+        ans: "D", skill: "Identifying activities"
+      },
+      {
+        q: "4. How was Diego's English breakfast different from his breakfast in Mexico?",
+        opts: { A: "He ate tacos every morning.", B: "He usually had eggs, toast, and tea.", C: "He never ate breakfast in England.", D: "He always ate chilaquiles in England." },
+        ans: "B", skill: "Comparing information"
+      },
+      {
+        q: "5. Why did Diego feel nervous at the beginning of his exchange program?",
+        opts: { A: "He did not like his host family.", B: "He was afraid of traveling by plane.", C: "His English was not perfect.", D: "He did not want to visit England." },
+        ans: "C", skill: "Understanding reasons"
+      },
+      {
+        q: "6. What can we conclude about Diego's experience in England?",
+        opts: { A: "He enjoyed his experience and made good friends.", B: "He disliked English culture and food.", C: "He wanted to return to Mexico immediately.", D: "He did not improve his communication skills." },
+        ans: "A", skill: "Making inferences (DOK 2)"
+      }
+    ];
+
+    function buildActivity6() {
+      const container = document.getElementById('act6-questions');
+      container.innerHTML = '';
+      readingQuestions.forEach((rq, idx) => {
+        let optsHtml = '';
+        Object.entries(rq.opts).forEach(([letter, text]) => {
+          optsHtml += `
+            <label class="mc-option" id="rc-${idx}-${letter}">
+              <input type="radio" name="rc-q-${idx}" value="${letter}" class="mt-1 accent-[#006778]" />
+              <span class="text-sm sm:text-base"><strong>${letter})</strong> ${text}</span>
+            </label>`;
+        });
+        container.innerHTML += `
+          <div class="subtle-box p-4">
+            <p class="font-bold mb-3">${rq.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+            <div id="rc-fb-${idx}" class="text-xs font-semibold mt-2"></div>
+          </div>`;
+      });
+    }
+
+    function checkActivity6() {
+      if (state.locked[6]) return;
+      let correct = 0;
+      readingQuestions.forEach((rq, idx) => {
+        const selected = document.querySelector(`input[name="rc-q-${idx}"]:checked`);
+        const radios = document.querySelectorAll(`input[name="rc-q-${idx}"]`);
+        radios.forEach(r => {
+          r.disabled = true;
+          r.parentElement.classList.add('locked');
+        });
+        const fb = document.getElementById(`rc-fb-${idx}`);
+        if (selected && selected.value === rq.ans) {
+          correct++;
+          selected.parentElement.classList.add('correct');
+          fb.innerHTML = `<span style="color:#10b981;">✔ Correct! Skill: ${rq.skill}</span>`;
+        } else {
+          if (selected) selected.parentElement.classList.add('incorrect');
+          document.getElementById(`rc-${idx}-${rq.ans}`).classList.add('correct');
+          fb.innerHTML = `<span style="color:#ef4444;">✘ Correct Answer: ${rq.ans}. Skill: ${rq.skill}</span>`;
+        }
+      });
+      state.locked[6] = true;
+      state.scores[6] = { earned: correct, total: 6, checked: true, label: 'Reading' };
+      document.getElementById('check-btn-6').disabled = true;
+      setBadge(6, `${correct} / 6`, correct >= 4);
+      document.getElementById('feedback-6').innerHTML = `You answered <strong>${correct} out of 6</strong> reading questions correctly!`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 7: WORD COMPLETION (8 sentences, 3 missing letters in 3 words)
+    ===================================================================== */
+    const wordCompSentences = [
+      { parts: ["My tall brother is very ", "ath", "letic because he trains daily, and his ", "fri", "endly smile makes everyone feel ", "wel", "come."], ans: ["ath", "fri", "wel"] },
+      { parts: ["The ", "sho", "rt woman with bright ", "gre", "en eyes has a very ", "kin", "d personality toward all her neighbors."], ans: ["sho", "gre", "kin"] },
+      { parts: ["Although Diego looks ", "sli", "m and young, he is a ", "bra", "ve traveler who speaks in a ", "cal", "m voice."], ans: ["sli", "bra", "cal"] },
+      { parts: ["Her long ", "cur", "ly hair frames her ", "tan", "ned face, and she is always ", "hon", "est with her classmates."], ans: ["cur", "tan", "hon"] },
+      { parts: ["Mr. Wilson is a ", "str", "ong doctor with ", "bro", "wn eyes who tells ", "fun", "ny jokes during family dinner."], ans: ["str", "bro", "fun"] },
+      { parts: ["My aunt has ", "pal", "e skin and ", "blo", "nde hair, and people admire her ", "pat", "ient attitude at school."], ans: ["pal", "blo", "pat"] },
+      { parts: ["The ", "heav", "y weightlifter seems ", "ser", "ious at first, yet he is actually a ", "gen", "erous and thoughtful friend."], ans: ["hea", "ser", "gen"] },
+      { parts: ["Emily is ", "qui", "et around strangers, has ", "dar", "k hair, and works in a ", "sma", "rt, organized way every day."], ans: ["qui", "dar", "sma"] }
+    ];
+
+    function buildActivity7() {
+      const container = document.getElementById('act7-sentences');
+      container.innerHTML = '';
+      wordCompSentences.forEach((item, sIdx) => {
+        // Render exact prefix/suffix with 3-letter blank input
+        const html = `
+          <div class="subtle-box p-4 text-sm sm:text-base leading-loose">
+            <span class="font-bold mr-1" style="color:var(--jags-teal);">${sIdx + 1}.</span>
+            ${item.parts[0]}<input id="wc-${sIdx}-0" maxlength="3" class="blank-input" placeholder="___" />${item.parts[1]}
+            <input id="wc-${sIdx}-1" maxlength="3" class="blank-input" placeholder="___" />${item.parts[2]}
+            <input id="wc-${sIdx}-2" maxlength="3" class="blank-input" placeholder="___" />${item.parts[3]}
+            <div id="wc-fb-${sIdx}" class="text-xs font-semibold mt-1"></div>
+          </div>`;
+        // Fix display so missing 3 letters are actually hidden
+        const cleanParts = [
+          item.parts[0],
+          item.parts[1].slice(3),
+          item.parts[2].slice(3),
+          item.parts[3].slice(3)
+        ];
+        container.innerHTML += `
+          <div class="subtle-box p-4 text-sm sm:text-base leading-loose">
+            <span class="font-bold mr-1" style="color:var(--jags-teal);">${sIdx + 1}.</span>
+            ${cleanParts[0]}<input id="wc-${sIdx}-0" maxlength="3" class="blank-input" placeholder="___" />${cleanParts[1]}<input id="wc-${sIdx}-1" maxlength="3" class="blank-input" placeholder="___" />${cleanParts[2]}<input id="wc-${sIdx}-2" maxlength="3" class="blank-input" placeholder="___" />${cleanParts[3]}
+            <div id="wc-fb-${sIdx}" class="text-xs font-semibold mt-1"></div>
+          </div>`;
+      });
+    }
+
+    function checkActivity7() {
+      if (state.locked[7]) return;
+      let correct = 0, total = wordCompSentences.length * 3;
+      wordCompSentences.forEach((item, sIdx) => {
+        let wrongLetters = [];
+        item.ans.forEach((target, bIdx) => {
+          const inp = document.getElementById(`wc-${sIdx}-${bIdx}`);
+          if (inp.value.trim().toLowerCase() === target.toLowerCase()) {
+            correct++;
+            inp.classList.add('correct');
+          } else {
+            inp.classList.add('incorrect');
+            wrongLetters.push(target);
+          }
+          inp.disabled = true;
+        });
+        document.getElementById(`wc-fb-${sIdx}`).innerHTML = wrongLetters.length === 0
+          ? `<span style="color:#10b981;">✔ All 3 correct!</span>`
+          : `<span style="color:#ef4444;">Correct letters: ${item.ans.join(', ')}</span>`;
+      });
+      state.locked[7] = true;
+      state.scores[7] = { earned: correct, total, checked: true, label: 'Word Completion' };
+      document.getElementById('check-btn-7').disabled = true;
+      setBadge(7, `${correct} / ${total}`, correct >= 16);
+      document.getElementById('feedback-7').innerHTML = `You completed <strong>${correct} out of ${total}</strong> missing letter groups correctly.`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 8: DESCRIBING PEOPLE (8 sentences)
+    ===================================================================== */
+    function buildActivity8() {
+      const container = document.getElementById('act8-inputs');
+      for (let i = 1; i <= 8; i++) {
+        container.innerHTML += `
+          <div>
+            <label class="text-xs font-bold mb-1 block" style="color:var(--jags-teal);">Sentence ${i}</label>
+            <div class="shiny-wrap">
+              <input id="act8-s${i}" type="text" class="shiny-input" placeholder="Describe the football player or jockey..." />
+            </div>
+          </div>`;
+      }
+    }
+    function checkActivity8() {
+      if (state.locked[8]) return;
+      let valid = 0;
+      for (let i = 1; i <= 8; i++) {
+        const el = document.getElementById(`act8-s${i}`);
+        if (el.value.trim().split(/\s+/).length >= 3) valid++;
+        el.disabled = true;
+      }
+      state.locked[8] = true;
+      state.scores[8] = { earned: valid, total: 8, checked: true, label: 'Describing People' };
+      document.getElementById('check-btn-8').disabled = true;
+      setBadge(8, `${valid} / 8 Sentences`, valid >= 6);
+      document.getElementById('feedback-8').innerHTML = `You wrote <strong>${valid} out of 8</strong> descriptive sentences. Activity locked.`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 9: DICTATION (8 audio items)
+    ===================================================================== */
+    const dictationKey = [
+      "Diego is friendly because he enjoys meeting new people.",
+      "Jack is outgoing and likes talking to his classmates.",
+      "Emily is shy, so she does not talk much to strangers.",
+      "Mr. Wilson is funny because he always tells jokes.",
+      "Mrs. Wilson is kind and enjoys helping other people.",
+      "Diego is brave because he traveled to England without his parents.",
+      "Jack is generous because he likes sharing his things with friends.",
+      "Emily is hardworking because she always studies for her exams."
+    ];
+
+    function buildActivity9() {
+      const container = document.getElementById('act9-items');
+      container.innerHTML = '';
+      dictationKey.forEach((sent, idx) => {
+        const num = idx + 1;
+        container.innerHTML += `
+          <div class="subtle-box p-4 space-y-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-extrabold text-sm" style="color:var(--jags-teal);">Audio ${num}</span>
+              <audio controls preload="metadata" class="flex-1 min-w-[200px]">
+                <source src="Audio${num}.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+            <div class="shiny-wrap">
+              <input id="dict-${idx}" type="text" class="shiny-input" placeholder="${num}. Type the exact sentence you hear..." />
+            </div>
+            <div id="dict-fb-${idx}" class="text-xs font-semibold"></div>
+          </div>`;
+      });
+    }
+
+    function normalizeText(s) {
+      return s.toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function checkActivity9() {
+      if (state.locked[9]) return;
+      let correct = 0;
+      dictationKey.forEach((target, idx) => {
+        const inp = document.getElementById(`dict-${idx}`);
+        const fb = document.getElementById(`dict-fb-${idx}`);
+        if (normalizeText(inp.value) === normalizeText(target)) {
+          correct++;
+          fb.innerHTML = `<span style="color:#10b981;">✔ Exact match!</span>`;
+        } else {
+          fb.innerHTML = `<span style="color:#ef4444;">✘ Correct: "${target}"</span>`;
+        }
+        inp.disabled = true;
+      });
+      state.locked[9] = true;
+      state.scores[9] = { earned: correct, total: 8, checked: true, label: 'Dictation' };
+      document.getElementById('check-btn-9').disabled = true;
+      setBadge(9, `${correct} / 8`, correct >= 6);
+      document.getElementById('feedback-9').innerHTML = `You got <strong>${correct} out of 8</strong> dictation sentences correct!`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 10: SYNTAX (10 shuffled sentences with audio + drag/click)
+    ===================================================================== */
+    const syntaxSentences = [
+      "My father is very tall and thin.",
+      "She has long curly black hair.",
+      "The young boy has bright blue eyes.",
+      "My grandmother is short and very kind.",
+      "His skin is light and slightly freckled.",
+      "My best friend is funny and outgoing.",
+      "The athlete is strong and well built.",
+      "Her mother has short straight brown hair.",
+      "Diego is brave and very hardworking.",
+      "Our teacher is calm patient and helpful."
+    ];
+
+    function buildActivity10() {
+      const container = document.getElementById('act10-container');
+      container.innerHTML = '';
+      syntaxSentences.forEach((sent, idx) => {
+        const words = sent.replace('.', '').split(' ');
+        const shuffled = [...words].sort(() => Math.random() - 0.5);
+        let bankHtml = shuffled.map(w => `<span class="word-tile" draggable="true" onclick="toggleWordTile(this, ${idx})">${w}</span>`).join('');
+        container.innerHTML += `
+          <div class="subtle-box p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-sm" style="color:var(--jags-teal);">Sentence ${idx + 1}</span>
+              <button type="button" onclick="speakText('${sent}')" class="btn-3d btn-gold text-xs py-1.5 px-3">🔊 Listen</button>
+            </div>
+            <div id="syn-answer-${idx}" class="word-zone" data-idx="${idx}"></div>
+            <div id="syn-bank-${idx}" class="flex flex-wrap pt-1">${bankHtml}</div>
+            <div id="syn-fb-${idx}" class="text-xs font-semibold"></div>
+          </div>`;
+      });
+    }
+
+    function toggleWordTile(tile, idx) {
+      if (state.locked[10]) return;
+      const ansZone = document.getElementById(`syn-answer-${idx}`);
+      const bankZone = document.getElementById(`syn-bank-${idx}`);
+      if (tile.classList.contains('in-answer')) {
+        tile.classList.remove('in-answer');
+        bankZone.appendChild(tile);
+      } else {
+        tile.classList.add('in-answer');
+        ansZone.appendChild(tile);
+      }
+    }
+
+    function checkActivity10() {
+      if (state.locked[10]) return;
+      let correct = 0;
+      syntaxSentences.forEach((target, idx) => {
+        const ansZone = document.getElementById(`syn-answer-${idx}`);
+        const built = Array.from(ansZone.querySelectorAll('.word-tile')).map(t => t.textContent).join(' ');
+        const cleanTarget = target.replace('.', '');
+        const fb = document.getElementById(`syn-fb-${idx}`);
+        if (built.toLowerCase() === cleanTarget.toLowerCase()) {
+          correct++;
+          fb.innerHTML = `<span style="color:#10b981;">✔ Perfect word order!</span>`;
+        } else {
+          fb.innerHTML = `<span style="color:#ef4444;">✘ Correct order: "${cleanTarget}."</span>`;
+        }
+      });
+      state.locked[10] = true;
+      state.scores[10] = { earned: correct, total: 10, checked: true, label: 'Syntax' };
+      document.getElementById('check-btn-10').disabled = true;
+      setBadge(10, `${correct} / 10`, correct >= 7);
+      document.getElementById('feedback-10').innerHTML = `You built <strong>${correct} out of 10</strong> sentences correctly!`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       ACTIVITY 11: WORD SEARCH (14x14, overlapping shared letters in light gold)
+    ===================================================================== */
+    const wsWords = ["FUNNY","SHARING","ENJOY","GENEROUS","OUTGOING","JOKES","HARDWORKING","STRANGERS","BRAVE","SHY","FRIENDLY","KIND"];
+    const wsSize = 14;
+    const wsColors = ["#006778","#D7A22A","#10b981","#6366f1","#ec4899","#f97316","#14b8a6","#8b5cf6","#ef4444","#0ea5e9","#84cc16","#f59e0b"];
+    let wsGridData = [];
+    let wsCellCounts = [];
+    let wsFoundWords = new Set();
+    let wsStartCell = null;
+    let wsSeconds = 0;
+    let wsTimerInterval = null;
+
+    function buildWordSearch() {
+      wsGridData = Array.from({ length: wsSize }, () => Array(wsSize).fill(''));
+      wsCellCounts = Array.from({ length: wsSize }, () => Array(wsSize).fill(0));
+      const dirs = [[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1],[1,-1],[-1,1]];
+
+      // Place words preferring overlaps
+      wsWords.forEach(word => {
+        let placed = false;
+        for (let attempt = 0; attempt < 300 && !placed; attempt++) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const r = Math.floor(Math.random() * wsSize);
+          const c = Math.floor(Math.random() * wsSize);
+          const endR = r + dr * (word.length - 1);
+          const endC = c + dc * (word.length - 1);
+          if (endR < 0 || endR >= wsSize || endC < 0 || endC >= wsSize) continue;
+          let ok = true;
+          for (let i = 0; i < word.length; i++) {
+            const cur = wsGridData[r + dr*i][c + dc*i];
+            if (cur !== '' && cur !== word[i]) { ok = false; break; }
+          }
+          if (ok) {
+            for (let i = 0; i < word.length; i++) {
+              wsGridData[r + dr*i][c + dc*i] = word[i];
+              wsCellCounts[r + dr*i][c + dc*i]++;
+            }
+            placed = true;
+          }
+        }
+      });
+
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const gridEl = document.getElementById('wsGrid');
+      gridEl.innerHTML = '';
+      for (let r = 0; r < wsSize; r++) {
+        for (let c = 0; c < wsSize; c++) {
+          if (wsGridData[r][c] === '') wsGridData[r][c] = letters[Math.floor(Math.random() * letters.length)];
+          const cell = document.createElement('div');
+          cell.className = 'ws-cell';
+          if (wsCellCounts[r][c] > 1) cell.classList.add('shared-cell');
+          cell.textContent = wsGridData[r][c];
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          cell.addEventListener('click', () => handleWsTap(r, c, cell));
+          gridEl.appendChild(cell);
+        }
+      }
+
+      const listEl = document.getElementById('wsWordList');
+      listEl.innerHTML = '';
+      wsWords.forEach((w, i) => {
+        listEl.innerHTML += `<div id="ws-word-${w}" class="ws-word-item flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${wsColors[i]};"></span>${w}</div>`;
+      });
+
+      wsTimerInterval = setInterval(() => {
+        if (!state.locked[11]) {
+          wsSeconds++;
+          document.getElementById('wsTimer').textContent = formatTime(wsSeconds);
+        }
+      }, 1000);
+    }
+
+    function handleWsTap(r, c, cell) {
+      if (state.locked[11]) return;
+      if (!wsStartCell) {
+        wsStartCell = { r, c };
+        cell.classList.add('selecting');
+      } else {
+        const dr = r - wsStartCell.r;
+        const dc = c - wsStartCell.c;
+        const steps = Math.max(Math.abs(dr), Math.abs(dc));
+        const stepR = steps === 0 ? 0 : dr / steps;
+        const stepC = steps === 0 ? 0 : dc / steps;
+        document.querySelectorAll('.ws-cell.selecting').forEach(el => el.classList.remove('selecting'));
+        if (Number.isInteger(stepR) && Number.isInteger(stepC) && steps > 0) {
+          let word = '';
+          let coords = [];
+          for (let i = 0; i <= steps; i++) {
+            const cr = wsStartCell.r + stepR * i;
+            const cc = wsStartCell.c + stepC * i;
+            word += wsGridData[cr][cc];
+            coords.push([cr, cc]);
+          }
+          const rev = word.split('').reverse().join('');
+          const match = wsWords.includes(word) ? word : (wsWords.includes(rev) ? rev : null);
+          if (match && !wsFoundWords.has(match)) {
+            wsFoundWords.add(match);
+            const color = wsColors[wsWords.indexOf(match)];
+            coords.forEach(([cr, cc]) => {
+              const target = document.querySelector(`.ws-cell[data-r="${cr}"][data-c="${cc}"]`);
+              target.style.background = color;
+              target.style.color = '#ffffff';
+            });
+            document.getElementById(`ws-word-${match}`).classList.add('found');
+            document.getElementById('wsFoundCount').textContent = `Found: ${wsFoundWords.size} / ${wsWords.length}`;
+          }
+        }
+        wsStartCell = null;
+      }
+    }
+
+    function checkActivity11() {
+      if (state.locked[11]) return;
+      clearInterval(wsTimerInterval);
+      state.locked[11] = true;
+      state.scores[11] = { earned: wsFoundWords.size, total: wsWords.length, checked: true, label: 'Word Search' };
+      document.getElementById('check-btn-11').disabled = true;
+      setBadge(11, `${wsFoundWords.size} / ${wsWords.length} Found`, wsFoundWords.size >= 8);
+      document.getElementById('feedback-11').innerHTML = `You found <strong>${wsFoundWords.size} out of ${wsWords.length}</strong> words in ${formatTime(wsSeconds)}!`;
+      updateProgress();
+    }
+
+    /* =====================================================================
+       RESULTS DASHBOARD, CHARTS & 8 PERSONALIZED RECOMMENDATIONS
+    ===================================================================== */
+    function openResults() {
+      document.getElementById('resStudentName').textContent = document.getElementById('studentName').value.trim() || 'Student';
+      document.getElementById('resStudentDate').textContent = document.getElementById('studentDate').value || new Date().toISOString().slice(0,10);
+
+      let totalEarned = 0, totalPossible = 0;
+      const barColors = ['#006778','#D7A22A','#10b981','#0284c7','#8b5cf6','#ec4899','#f97316','#14b8a6','#eab308','#6366f1','#ef4444'];
+      const barContainer = document.getElementById('resultsBarChart');
+      const tableBody = document.getElementById('resultsTableBody');
+      barContainer.innerHTML = '';
+      tableBody.innerHTML = '';
+
+      for (let i = 1; i <= TOTAL_ACTIVITIES; i++) {
+        const s = state.scores[i];
+        const pct = s.checked && s.total > 0 ? Math.round((s.earned / s.total) * 100) : 0;
+        totalEarned += s.checked ? s.earned : 0;
+        totalPossible += s.total;
+
+        barContainer.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>${i}. ${s.label}</span>
+              <span>${s.checked ? pct + '%' : 'Not Checked'}</span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="chart-bar-fill" style="width:${pct}%; background:${barColors[i-1]};"></div>
+            </div>
+          </div>`;
+
+        tableBody.innerHTML += `
+          <tr class="border-b" style="border-color:var(--border-soft);">
+            <td class="p-3 font-semibold">${i}. ${s.label}</td>
+            <td class="p-3">${s.checked ? '<span class="status-badge status-correct">Checked</span>' : '<span class="status-badge status-wrong">Pending</span>'}</td>
+            <td class="p-3">${s.checked ? `${s.earned} / ${s.total}` : `0 / ${s.total}`}</td>
+            <td class="p-3 font-bold">${pct}%</td>
+          </tr>`;
+      }
+
+      const overallPct = totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 100) : 0;
+      document.getElementById('overallGradeText').textContent = `${overallPct}% — ${overallPct >= 85 ? 'Outstanding Work!' : overallPct >= 65 ? 'Great Effort!' : 'Keep Practicing!'}`;
+      document.getElementById('overallFeedback').textContent = overallPct >= 85
+        ? 'You demonstrated strong A2 English skills in describing people’s physical appearance, clothing, and personality!'
+        : 'Review the charts and personalized recommendations below to boost your English describing skills even further.';
+
+      const recs = [
+        `Complete all unchecked activities to get your full diagnostic score across every A2 skill area.`,
+        `In Activities 1, 2, and 8, try combining physical appearance adjectives with personality words using connectors like "because" and "and".`,
+        `Practice reading Activity 3’s family conversation aloud with a partner to build natural speaking rhythm and confidence.`,
+        `Replay Activity 4’s Vocabulary Listen buttons twice a week and repeat every complex sentence out loud for better pronunciation.`,
+        `Review Activity 6 ("My English Family") by underlining key details like occupations, breakfast foods, and reasons before answering.`,
+        `For Activity 7 (Word Completion), focus on spelling high-frequency adjectives like athletic, friendly, generous, and thoughtful.`,
+        `Listen to Activity 9’s dictation audios sentence by sentence, checking punctuation, capitalization, and subject-verb agreement.`,
+        `Use Activity 10 (Syntax) and Activity 11 (Word Search) as warm-ups before class to memorize adjective word order and vocabulary.`
+      ];
+      const recList = document.getElementById('recommendationsList');
+      recList.innerHTML = recs.map(r => `<li>${r}</li>`).join('');
+
+      goToSection('results');
+      setTimeout(() => drawDonutChart(overallPct), 80);
+    }
+
+    function drawDonutChart(pct = 0) {
+      const canvas = document.getElementById('donutCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cx = 85, cy = 85, r = 64;
+      ctx.lineWidth = 18;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.stroke();
+
+      const start = -Math.PI / 2;
+      const end = start + (Math.PI * 2 * (pct / 100));
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, start, end);
+      ctx.strokeStyle = '#f0c259';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 30px Inter, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${pct}%`, cx, cy);
+    }
+
+    /* =====================================================================
+       INITIALIZE ON LOAD
+    ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('studentDate').value = new Date().toISOString().slice(0, 10);
+      renderStepPills();
+      buildActivity1();
+      buildActivity2();
+      buildActivity3();
+      buildActivity4();
+      initPuzzle();
+      buildActivity6();
+      buildActivity7();
+      buildActivity8();
+      buildActivity9();
+      buildActivity10();
+      buildWordSearch();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
